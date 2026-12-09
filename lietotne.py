@@ -19,3 +19,12 @@ BALTS = (255, 255, 255)
 SARKANS = (213, 50, 80)
 ZALS = (0, 255, 0)
 ZILS = (50, 153, 213)
+
+# Izveidojam spēles logu un pulksteni kadru skaita kontrolei
+ekrans = pygame.display.set_mode((PLATUMS, AUGSTUMS))
+pygame.display.set_caption("Čūskas spēle (Snake)")
+pulkstenis = pygame.time.Clock()
+
+# Teksta fonti rezultātam un paziņojumiem
+rezultata_fonts = pygame.font.SysFont("arial", 25)
+zinojuma_fonts = pygame.font.SysFont("arial", 30)
