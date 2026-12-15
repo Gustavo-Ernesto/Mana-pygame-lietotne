@@ -18,3 +18,13 @@ pygame.display.set_caption("Origo_simulators v0.1")
 pulkstenis = pygame.time.Clock()
 fonts = pygame.font.SysFont("Arial", 24, bold=True)
 lielais_fonts = pygame.font.SysFont("Arial", 32, bold=True)
+
+# Attēlu ielāde un izmēru pielāgošana
+fona_att = pygame.image.load("platforma.jpg.jpg").convert()
+fona_att = pygame.transform.scale(fona_att, (PLATUMS, AUGSTUMS))
+
+speletaja_att = pygame.image.load("nabadzigs.jpg.jpg").convert_alpha()
+speletaja_att = pygame.transform.scale(speletaja_att, (60, 60))
+
+monetas_att = pygame.image.load("carona.png.png").convert_alpha()
+monetas_att = pygame.transform.scale(monetas_att, (18, 50))
