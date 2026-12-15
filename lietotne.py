@@ -70,3 +70,35 @@ while darbojas:
                 speles_beigas = True
                 # Aprēķina pagājušo laiku sekundēs (noapaļots līdz 1 ciparam aiz komata)
                 beigu_laiks_sekundes = round((pygame.time.get_ticks() - sakuma_laiks) / 1000, 1)
+
+    # D) Zīmēšana uz ekrāna
+    ekrans.blit(fona_att, (0, 0))
+
+    if not speles_beigas:
+        # Parastais spēles skats
+        ekrans.blit(speletaja_att, speletajs)
+        ekrans.blit(monetas_att, moneta)
+
+        # Aprēķina pašreizējo laiku sekundēs
+        pasreizejais_laiks = round((pygame.time.get_ticks() - sakuma_laiks) / 1000, 1)
+        teksts = fonts.render(f"Punkti: {punkti}  |  Laiks: {pasreizejais_laiks}s", True, TEKSTA_KRASA)
+        ekrans.blit(teksts, (15, 12))
+    else:
+        # Uzvaras ekrāns (aptumšo fonu, lai teksts būtu labi salasāms)
+        tumss_fons = pygame.Surface((PLATUMS, AUGSTUMS))
+        tumss_fons.set_alpha(180)
+        tumss_fons.fill((0, 0, 0))
+        ekrans.blit(tumss_fons, (0, 0))
+
+        # Izveido un iecentrē abus uzvaras tekstus
+        uzvaras_teksts = lielais_fonts.render("Tu esi pabarojis nabadzīgo!", True, UZVARAS_KRASA)
+        laika_teksts = fonts.render(f"Spēles ilgums: {beigu_laiks_sekundes} sekundes", True, TEKSTA_KRASA)
+
+        ekrans.blit(uzvaras_teksts, (PLATUMS // 2 - uzvaras_teksts.get_width() // 2, AUGSTUMS // 2 - 40))
+        ekrans.blit(laika_teksts, (PLATUMS // 2 - laika_teksts.get_width() // 2, AUGSTUMS // 2 + 15))
+
+    pygame.display.flip()
+    pulkstenis.tick(60)
+
+pygame.quit()
+
