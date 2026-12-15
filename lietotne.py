@@ -37,3 +37,36 @@ punkti = 0
 sakuma_laiks = pygame.time.get_ticks()  # Fiksē spēles sākuma laiku milisekundēs
 speles_beigas = False
 beigu_laiks_sekundes = 0
+
+# --- 3. GALVENAIS SPĒLES CIKLS ---
+darbojas = True
+while darbojas:
+    # A) Notikumu pārbaude
+    for notikums in pygame.event.get():
+        if notikums.type == pygame.QUIT:
+            darbojas = False
+
+    # Spēles darbības notiek tikai tad, ja spēle vēl nav beigusies
+    if not speles_beigas:
+        # B) Spēlētāja kustība ar bultiņām
+        taustini = pygame.key.get_pressed()
+        if taustini[pygame.K_LEFT] and speletajs.left > 0:
+            speletajs.x -= ATRUMS
+        if taustini[pygame.K_RIGHT] and speletajs.right < PLATUMS:
+            speletajs.x += ATRUMS
+        if taustini[pygame.K_UP] and speletajs.top > 0:
+            speletajs.y -= ATRUMS
+        if taustini[pygame.K_DOWN] and speletajs.bottom < AUGSTUMS:
+            speletajs.y += ATRUMS
+
+        # C) Sadursmes pārbaude
+        if speletajs.colliderect(moneta):
+            punkti += 1
+            moneta.x = random.randint(20, PLATUMS - 45)
+            moneta.y = random.randint(50, AUGSTUMS - 60)
+
+            # Pārbauda, vai sasniegti 100 punkti
+            if punkti >= MERKA_PUNKTI:
+                speles_beigas = True
+                # Aprēķina pagājušo laiku sekundēs (noapaļots līdz 1 ciparam aiz komata)
+                beigu_laiks_sekundes = round((pygame.time.get_ticks() - sakuma_laiks) / 1000, 1)
