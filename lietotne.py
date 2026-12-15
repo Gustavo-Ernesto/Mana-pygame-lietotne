@@ -28,3 +28,12 @@ speletaja_att = pygame.transform.scale(speletaja_att, (60, 60))
 
 monetas_att = pygame.image.load("carona.png.png").convert_alpha()
 monetas_att = pygame.transform.scale(monetas_att, (18, 50))
+
+# Spēlētājs un monēta kā taisnstūri
+speletajs = pygame.Rect(280, 180, 60, 60)
+moneta = pygame.Rect(random.randint(20, PLATUMS - 45), random.randint(50, AUGSTUMS - 60), 18, 50)
+
+punkti = 0
+sakuma_laiks = pygame.time.get_ticks()  # Fiksē spēles sākuma laiku milisekundēs
+speles_beigas = False
+beigu_laiks_sekundes = 0
